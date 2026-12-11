@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <rect width="1024" height="1024" fill="#0D1726"/>
+  <path d="M0 0h330L0 330z" fill="#D3223F"/>
+  <path d="M1024 1024H694l330-330z" fill="#18263A"/>
+  <circle cx="512" cy="512" r="390" fill="none" stroke="#24354D" stroke-width="18" opacity=".75"/>
+  <path d="M492 706C584 664 709 548 782 302" fill="none" stroke="#F1A33C" stroke-width="72" stroke-linecap="round"/>
+  <path d="M842 212l-236 82 148 118z" fill="#F1A33C"/>
+  <circle cx="472" cy="526" r="226" fill="#F8FAFC" stroke="#D3223F" stroke-width="24"/>
+  <polygon points="472,418 574,492 535,613 409,613 370,492" fill="#D3223F"/>
+  <g fill="none" stroke="#18263A" stroke-width="20" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M472 418L452 312"/>
+    <path d="M574 492l110-42"/>
+    <path d="M535 613l68 96"/>
+    <path d="M409 613l-68 96"/>
+    <path d="M370 492l-110-42"/>
+  </g>
+  <g fill="#18263A">
+    <polygon points="438,288 497,326 446,342 402,306"/>
+    <polygon points="700,423 686,493 644,451 654,402"/>
+    <polygon points="619,750 552,716 600,693 644,721"/>
+    <polygon points="325,750 392,716 344,693 300,721"/>
+    <polygon points="244,423 258,493 300,451 290,402"/>
+  </g>
+</svg>
