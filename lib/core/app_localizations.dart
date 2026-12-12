@@ -46,8 +46,7 @@ class AppStrings {
   String get mall => _pick(zh: '商城', tw: '商城', en: 'Mall');
   String get profile => _pick(zh: '我的', tw: '我的', en: 'Profile');
   String get live => _pick(zh: '滚球', tw: '滾球', en: 'Live');
-  String get gameMaintenance =>
-      _pick(zh: '维护中', tw: '維護中', en: 'Maintenance');
+  String get gameMaintenance => _pick(zh: '维护中', tw: '維護中', en: 'Maintenance');
   String get gameMaintenanceTip => _pick(
     zh: '该游戏正在维护，暂不可投注',
     tw: '該遊戲正在維護，暫不可投注',
@@ -189,6 +188,13 @@ class AppStrings {
   String get updateNotes => _pick(zh: '更新内容', tw: '更新內容', en: 'What is new');
   String get updateLater => _pick(zh: '稍后更新', tw: '稍後更新', en: 'Later');
   String get updateNow => _pick(zh: '立即更新', tw: '立即更新', en: 'Update now');
+  String get openAppStore =>
+      _pick(zh: '前往 App Store', tw: '前往 App Store', en: 'Open App Store');
+  String get appStoreUpdateHint => _pick(
+    zh: 'iOS 更新将在 App Store 中完成。',
+    tw: 'iOS 更新將在 App Store 中完成。',
+    en: 'iOS updates are completed in the App Store.',
+  );
   String get downloadingUpdate =>
       _pick(zh: '正在下载更新', tw: '正在下載更新', en: 'Downloading update');
   String get updateFailed => _pick(zh: '更新失败', tw: '更新失敗', en: 'Update failed');

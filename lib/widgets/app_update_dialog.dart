@@ -36,7 +36,10 @@ Future<void> checkForAppUpdate(
 
   try {
     final info = await service.checkForUpdate();
-    if (progressShown && rootNavigator.mounted) rootNavigator.pop();
+    if (progressShown && rootNavigator.mounted) {
+      rootNavigator.pop();
+      progressShown = false;
+    }
     if (!context.mounted) return;
     if (info == null) {
       if (manual) {
@@ -48,12 +51,20 @@ Future<void> checkForAppUpdate(
       context,
       info,
       forceUpdate: info.requiresForceUpdate(service.currentBuild),
+      updateInStore: service.isIOS,
     );
     if (shouldUpdate && context.mounted) {
-      await _downloadAndInstall(context, service, info);
+      if (service.isIOS) {
+        await service.openAppStore(info);
+      } else {
+        await _downloadAndInstall(context, service, info);
+      }
     }
   } catch (error) {
-    if (progressShown && rootNavigator.mounted) rootNavigator.pop();
+    if (progressShown && rootNavigator.mounted) {
+      rootNavigator.pop();
+      progressShown = false;
+    }
     if (!context.mounted) return;
     if (manual) {
       _showMessage(
@@ -69,6 +80,7 @@ Future<bool> _showUpdatePrompt(
   BuildContext context,
   AppUpdateInfo info, {
   required bool forceUpdate,
+  required bool updateInStore,
 }) async {
   final strings = AppStrings.of(context);
   final notes = info.notesFor(_localeCode(Localizations.localeOf(context)));
@@ -100,6 +112,13 @@ Future<bool> _showUpdatePrompt(
                   '${info.size > 0 ? ' · ${_formatBytes(info.size)}' : ''}',
                   style: Theme.of(dialogContext).textTheme.bodySmall,
                 ),
+                if (updateInStore) ...[
+                  const SizedBox(height: 8),
+                  Text(
+                    strings.appStoreUpdateHint,
+                    style: Theme.of(dialogContext).textTheme.bodySmall,
+                  ),
+                ],
                 if (forceUpdate) ...[
                   const SizedBox(height: 12),
                   Text(
@@ -118,7 +137,9 @@ Future<bool> _showUpdatePrompt(
               ),
             FilledButton(
               onPressed: () => Navigator.of(dialogContext).pop(true),
-              child: Text(strings.updateNow),
+              child: Text(
+                updateInStore ? strings.openAppStore : strings.updateNow,
+              ),
             ),
           ],
         ),

@@ -28,8 +28,13 @@ workflows:
         script: xcode-project use-profiles
       - name: Build signed IPA
         script: |
+          VERSION_LINE="$(grep '^version:' pubspec.yaml | awk '{print $2}')"
+          APP_VERSION="${VERSION_LINE%%+*}"
+          APP_BUILD="${VERSION_LINE##*+}"
           flutter build ipa --release \
             --dart-define=API_BASE_URL="${API_BASE_URL}" \
+            --dart-define=APP_VERSION="${APP_VERSION}" \
+            --dart-define=APP_BUILD="${APP_BUILD}" \
             --dart-define=ALLOW_SELF_SIGNED_CERT=true \
             --export-options-plist=ios/ExportOptions.plist
     artifacts:

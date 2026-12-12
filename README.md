@@ -117,7 +117,7 @@ https://210.56.48.107/api
 
 ## Android 在线更新
 
-当前版本：`1.1.11+22`。后端接口：
+当前版本：`1.1.13+24`。后端接口：
 
 ```text
 GET /api/member/app-version
@@ -192,6 +192,8 @@ cd bet-mobile
 flutter pub get
 flutter build ipa --release \
   --dart-define=API_BASE_URL=https://210.56.48.107/api \
+  --dart-define=APP_VERSION=1.1.13 \
+  --dart-define=APP_BUILD=24 \
   --dart-define=ALLOW_SELF_SIGNED_CERT=true \
   --export-options-plist=ios/ExportOptions.plist
 ```
@@ -214,6 +216,9 @@ Windows 无法运行 `xcodebuild`，因此不能在本机生成 IPA。仓库提�
 - 仓库根目录 `.github/workflows/flutter-mobile.yml`：macOS CI 无签名编译检查
 - `codemagic.yaml`：配置 Apple 签名后生成 App Store IPA
 
+公开版 iOS 更新通过后端版本清单中的 `ios.appStoreUrl` 跳转 App Store；
+不会在 App 内下载或安装 IPA。测试分发可将该地址设为 TestFlight 邀请链接。
+
 ## 验证
 
 ```powershell
@@ -225,4 +230,5 @@ flutter test
 滚球比分与赔率同步、赔率动效、游客退出、投注记录搜索、登录页语言切换和主题
 默认值/持久化、大小盘订单方向展示、版本清单解析、更新文案回退、事件 Tab 筛选、
 赔率选中态、停盘自动移除、让球下注时比分、赛事大厅 Tab 缓存、详情并发和导航
-本地过滤、会话过期跳登录，以及赛事详情/媒体/分析弹层；共 41 个 Flutter 测试。
+本地过滤、会话过期跳登录、商城可用竞猜豆同步，以及赛事详情/媒体/分析弹层；
+共 45 个 Flutter 测试。

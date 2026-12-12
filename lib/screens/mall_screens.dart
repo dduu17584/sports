@@ -37,6 +37,7 @@ class _MallScreenState extends ConsumerState<MallScreen> {
       _loading = true;
       _error = null;
     });
+    final profileFuture = ref.read(authControllerProvider).refreshProfile();
     try {
       final home = await ref
           .read(memberRepositoryProvider)
@@ -45,6 +46,7 @@ class _MallScreenState extends ConsumerState<MallScreen> {
     } on ApiException catch (error) {
       if (mounted) setState(() => _error = error.message);
     } finally {
+      await profileFuture;
       if (mounted) setState(() => _loading = false);
     }
   }
@@ -82,7 +84,7 @@ class _MallScreenState extends ConsumerState<MallScreen> {
                       borderRadius: BorderRadius.circular(12),
                     ),
                     child: Text(
-                      '${formatMoney(_home?.beans ?? auth.user?.amountValue ?? 0)} ${strings.amount}',
+                      '${formatMoney(auth.user?.amountValue ?? _home?.beans ?? 0)} ${strings.amount}',
                       style: const TextStyle(
                         color: AppTheme.warning,
                         fontWeight: FontWeight.w700,
@@ -277,6 +279,8 @@ class _MallProductScreenState extends ConsumerState<MallProductScreen> {
             receiverAddress: _addressController.text.trim(),
             remark: _remarkController.text.trim(),
           );
+      if (!mounted) return;
+      await ref.read(authControllerProvider).refreshProfile();
       if (!mounted) return;
       await showDialog<void>(
         context: context,
